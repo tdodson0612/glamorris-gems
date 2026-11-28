@@ -168,6 +168,8 @@ h1, h2, h3 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
 }
 .product-card {
   background: #fff;
@@ -179,8 +181,9 @@ h1, h2, h3 {
 }
 .product-card img {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
+  background: var(--pearl);
 }
 .product-card h3 { font-size: 1.4rem; margin: 1rem 0.75rem 0.25rem; }
 .product-price { margin: 0 0 0.9rem; color: var(--muted); }

@@ -17,6 +17,7 @@ Built by Dodson Direct Development.
    `{ id: "short-name", name: "Design Name", image: "images/photo.jpg", alt: "What the photo shows" }`
 
 ## Still to do
-- Earring photos and names
+- Lauri to confirm or rename the 9 earring names in `products.js`
+- Photos of the rest of her earrings, if she wants more in the shop
 - Online payment (then set `checkoutReady: true` in `products.js`)
 - Contact info, social links and domain
