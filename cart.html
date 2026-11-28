@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | Glamorris Gems</title>
+  <meta name="theme-color" content="#1c261f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="index.html">Glamorris Gems</a>
+      <a class="cart-link" href="cart.html" aria-current="page">Cart (<span class="cart-count">0</span>)</a>
+    </nav>
+  </header>
+
+  <main class="cart-page">
+    <h1>Your cart</h1>
+    <p class="cart-note">Earrings are $7 a pair. Every 3 pairs are $18, applied automatically.</p>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div id="cart-summary" class="cart-summary" hidden>
+      <div class="summary-row"><span>Pairs</span><span id="summary-qty">0</span></div>
+      <div class="summary-row"><span>Regular price</span><span id="summary-regular">$0.00</span></div>
+      <div class="summary-row savings" id="savings-row" hidden><span>Bundle savings</span><span id="summary-savings">-$0.00</span></div>
+      <div class="summary-row total"><span>Total</span><span id="summary-total">$0.00</span></div>
+      <p class="bundle-tip" id="bundle-tip" hidden></p>
+      <button class="button checkout" id="checkout-button" type="button" hidden>Checkout</button>
+      <p class="checkout-soon" id="checkout-soon" hidden>Online checkout is coming soon.</p>
+    </div>
+
+    <p><a class="text-link" href="index.html#shop">&larr; Keep shopping</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span class="year"></span> Glamorris Gems</p>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
