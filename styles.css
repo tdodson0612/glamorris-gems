@@ -463,8 +463,71 @@ body {
 .text-link { color: var(--amethyst); }
 .summary-row.savings { color: var(--emerald); }
 
+/* ---------- Glitter shimmer: a band of light sweeps across the glitter every few seconds ---------- */
+
+/* Page glitter: brighter copies of the same dots, only shown where the light band passes */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 1) 1.2px, transparent 1.6px),
+    radial-gradient(rgba(230, 236, 242, 1) 1.2px, transparent 1.6px);
+  background-size: 23px 23px, 37px 37px;
+  background-position: 0 0, 11px 17px;
+  filter: drop-shadow(0 0 2px rgba(150, 160, 172, 0.9));
+  -webkit-mask-image: linear-gradient(115deg, transparent 35%, #000 48%, #000 52%, transparent 65%);
+  mask-image: linear-gradient(115deg, transparent 35%, #000 48%, #000 52%, transparent 65%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: glitter-sweep 7s ease-in-out infinite;
+}
+
+/* Banner glitter shimmer */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(rgba(255, 255, 255, 1) 1.2px, transparent 1.6px) 0 0 / 23px 29px,
+    radial-gradient(rgba(255, 255, 255, 0.9) 1.4px, transparent 1.8px) 9px 13px / 41px 37px,
+    radial-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1.3px) 17px 5px / 53px 47px;
+  -webkit-mask-image: linear-gradient(115deg, transparent 35%, #000 48%, #000 52%, transparent 65%);
+  mask-image: linear-gradient(115deg, transparent 35%, #000 48%, #000 52%, transparent 65%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: glitter-sweep 5s ease-in-out 1s infinite;
+}
+
+/* The band crosses during the first part of each cycle, then rests off-screen */
+@keyframes glitter-sweep {
+  0% { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  45%, 100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+}
+
+/* Twinkles scattered across the whole page (added by script.js) */
+.page-sparkles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.page-sparkles .sparkle {
+  background: #aab4bf;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 1)) drop-shadow(0 0 2px rgba(150, 160, 172, 0.8));
+}
+
 /* Respect visitors who turn off motion */
 @media (prefers-reduced-motion: reduce) {
   .hero h1, .sparkle { animation: none; }
+  body::before, .hero::after, .page-sparkles { display: none; }
   .sparkle { opacity: 0.6; }
 }

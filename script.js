@@ -214,19 +214,30 @@ function renderCart() {
 }
 
 // ---------- Sparkles in the top banner ----------
-function addSparkles() {
-  const box = document.querySelector(".sparkles");
-  if (!box) return;
-  for (let i = 0; i < 28; i++) {
+function fillSparkles(box, count, minSize, maxSize, minDur, maxDur) {
+  for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.className = "sparkle";
     s.style.left = (Math.random() * 100) + "%";
     s.style.top = (Math.random() * 100) + "%";
-    s.style.setProperty("--size", (6 + Math.random() * 12) + "px");
-    s.style.setProperty("--dur", (2 + Math.random() * 3) + "s");
-    s.style.setProperty("--delay", (Math.random() * 4) + "s");
+    s.style.setProperty("--size", (minSize + Math.random() * (maxSize - minSize)) + "px");
+    s.style.setProperty("--dur", (minDur + Math.random() * (maxDur - minDur)) + "s");
+    s.style.setProperty("--delay", (Math.random() * maxDur) + "s");
     box.appendChild(s);
   }
+}
+
+function addSparkles() {
+  // Bright sparkles in the top banner
+  const hero = document.querySelector(".sparkles");
+  if (hero) fillSparkles(hero, 28, 6, 18, 2, 5);
+
+  // Softer silver twinkles across the rest of the page, each one every few seconds
+  const page = document.createElement("div");
+  page.className = "page-sparkles";
+  page.setAttribute("aria-hidden", "true");
+  document.body.prepend(page);
+  fillSparkles(page, 22, 5, 11, 4, 8);
 }
 
 // ---------- Start ----------
