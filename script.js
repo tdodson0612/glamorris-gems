@@ -213,7 +213,24 @@ function renderCart() {
   document.getElementById("checkout-soon").hidden = SHOP.checkoutReady;
 }
 
+// ---------- Sparkles in the top banner ----------
+function addSparkles() {
+  const box = document.querySelector(".sparkles");
+  if (!box) return;
+  for (let i = 0; i < 28; i++) {
+    const s = document.createElement("span");
+    s.className = "sparkle";
+    s.style.left = (Math.random() * 100) + "%";
+    s.style.top = (Math.random() * 100) + "%";
+    s.style.setProperty("--size", (6 + Math.random() * 12) + "px");
+    s.style.setProperty("--dur", (2 + Math.random() * 3) + "s");
+    s.style.setProperty("--delay", (Math.random() * 4) + "s");
+    box.appendChild(s);
+  }
+}
+
 // ---------- Start ----------
+addSparkles();
 document.querySelectorAll(".year").forEach(function (el) {
   el.textContent = new Date().getFullYear();
 });
