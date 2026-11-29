@@ -525,9 +525,59 @@ body::before {
   filter: drop-shadow(0 0 3px rgba(255, 255, 255, 1)) drop-shadow(0 0 2px rgba(150, 160, 172, 0.8));
 }
 
+/* ---------- Real glitter photos (these override the dotted glitter above) ---------- */
+
+/* Main page: subtle silver glitter photo, tiled, fixed behind everything */
+body { background-image: none; }
+body::before {
+  background-image: url("images/glitter-light.jpg");
+  background-size: 512px 512px;
+  background-position: 0 0;
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  animation: none;
+  z-index: -3;
+}
+
+/* Shimmer: a brightened copy of the same glitter, shown only where the light band passes */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image: url("images/glitter-light.jpg");
+  background-size: 512px 512px;
+  background-position: 0 0;
+  filter: brightness(1.15) contrast(2.2);
+  -webkit-mask-image: linear-gradient(115deg, transparent 35%, #000 48%, #000 52%, transparent 65%);
+  mask-image: linear-gradient(115deg, transparent 35%, #000 48%, #000 52%, transparent 65%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: glitter-sweep 7s ease-in-out infinite;
+}
+
+/* Banner: emerald glitter photo with soft jewel glows */
+.hero {
+  background:
+    radial-gradient(circle at 15% 25%, rgba(123, 79, 160, 0.22), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(42, 93, 159, 0.22), transparent 40%),
+    linear-gradient(rgba(10, 20, 15, 0.25), rgba(10, 20, 15, 0.25)),
+    url("images/glitter-dark.jpg") center / cover no-repeat,
+    #12201a;
+}
+.hero::after {
+  background: url("images/glitter-dark.jpg") center / cover no-repeat;
+  filter: brightness(1.9) contrast(1.5) saturate(1.2);
+  mix-blend-mode: screen;
+}
+
 /* Respect visitors who turn off motion */
 @media (prefers-reduced-motion: reduce) {
   .hero h1, .sparkle { animation: none; }
-  body::before, .hero::after, .page-sparkles { display: none; }
+  body::after, .hero::after, .page-sparkles { display: none; }
   .sparkle { opacity: 0.6; }
 }
