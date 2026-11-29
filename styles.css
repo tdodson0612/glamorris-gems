@@ -575,6 +575,16 @@ body::after {
   mix-blend-mode: screen;
 }
 
+/* Free shipping line under the prices */
+.shipping-note {
+  text-align: center;
+  margin: 1.25rem auto 0;
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: 0.02em;
+}
+.shipping-note::before, .shipping-note::after { content: " \2726 "; color: var(--amethyst); }
+
 /* Respect visitors who turn off motion */
 @media (prefers-reduced-motion: reduce) {
   .hero h1, .sparkle { animation: none; }

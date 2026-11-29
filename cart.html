@@ -20,7 +20,7 @@
 
   <main class="cart-page">
     <h1>Your cart</h1>
-    <p class="cart-note">Earrings are $7 a pair. Every 3 pairs are $18, applied automatically.</p>
+    <p class="cart-note">Earrings are $7 a pair. Every 3 pairs are $18, applied automatically. Free shipping on orders over $20.</p>
 
     <div id="cart-items" class="cart-items"></div>
 
@@ -28,7 +28,9 @@
       <div class="summary-row"><span>Pairs</span><span id="summary-qty">0</span></div>
       <div class="summary-row"><span>Regular price</span><span id="summary-regular">$0.00</span></div>
       <div class="summary-row savings" id="savings-row" hidden><span>Bundle savings</span><span id="summary-savings">-$0.00</span></div>
+      <div class="summary-row" id="shipping-row" hidden><span>Shipping</span><span>Free</span></div>
       <div class="summary-row total"><span>Total</span><span id="summary-total">$0.00</span></div>
+      <p class="bundle-tip" id="shipping-tip" hidden></p>
       <p class="bundle-tip" id="bundle-tip" hidden></p>
       <button class="button checkout" id="checkout-button" type="button" hidden>Checkout</button>
       <p class="checkout-soon" id="checkout-soon" hidden>Online checkout is coming soon.</p>

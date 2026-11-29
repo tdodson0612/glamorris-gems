@@ -209,6 +209,18 @@ function renderCart() {
     tip.hidden = true;
   }
 
+  const freeShipping = total > SHOP.freeShippingOver;
+  document.getElementById("shipping-row").hidden = !freeShipping;
+  const shipTip = document.getElementById("shipping-tip");
+  shipTip.hidden = freeShipping;
+  if (!freeShipping) {
+    // How many more pairs until the order is over the free shipping amount
+    let more = 1;
+    while (priceFor(pairs + more) <= SHOP.freeShippingOver) more++;
+    shipTip.textContent = "Add " + more + " more pair" + (more === 1 ? "" : "s") +
+      " to get free shipping (orders over $" + SHOP.freeShippingOver + ").";
+  }
+
   document.getElementById("checkout-button").hidden = !SHOP.checkoutReady;
   document.getElementById("checkout-soon").hidden = SHOP.checkoutReady;
 }

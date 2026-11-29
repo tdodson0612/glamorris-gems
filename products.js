@@ -5,6 +5,8 @@ const SHOP = {
   singlePrice: 7,   // price of one pair of earrings, in dollars
   bundleSize: 3,    // how many pairs make a bundle
   bundlePrice: 18,  // price of one bundle, in dollars
+  freeShippingOver: 20, // orders over this many dollars ship free
+  orderEmail: "glamorris97@yahoo.com", // where order notices go (not shown on the site)
   checkoutReady: false // change to true once online payment is set up
 };
 
